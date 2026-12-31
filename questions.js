@@ -123,4 +123,100 @@ const questionBank = [
       "A Blobs service in a storage account"
     ],
     a: 2
-  }];
+   },
+  {
+    q: "Which Azure service should you use to correlate events from multiple resources into a centralized repository?",
+    o: ["Azure Event Hubs", "Azure Analysis Services", "Azure Monitor", "Azure Log Analytics"],
+    a: 0
+  },
+  {
+    q: "You need to ensure that VM1 is accessible from the Internet over HTTP. You modify a DDoS protection plan. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "You need to ensure that VM1 is accessible from the Internet over HTTP. You modify an Azure Firewall. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "You need to ensure that VM1 is accessible from the Internet over HTTP. You modify an Azure Traffic Manager profile. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "Which Azure service should you use when users connect from an anonymous IP address and must be prompted to change their password?",
+    o: ["Azure AD Connect Health", "Azure AD Privileged Identity Management", "Azure Advanced Threat Protection", "Azure AD Identity Protection"],
+    a: 3
+  },
+  {
+    q: "Which Azure solution can limit the types of connections from web servers to database servers?",
+    o: ["Network security groups (NSGs)", "Azure Service Bus", "A local network gateway", "A route filter"],
+    a: 0
+  },
+  {
+    q: "To what should an application connect to retrieve security tokens?",
+    o: ["An Azure Storage account", "Azure Active Directory", "A certificate store", "Azure Key Vault"],
+    a: 1
+  },
+  {
+    q: "Which Azure service provides compliance management for Azure resources across multiple subscriptions?",
+    o: ["Resource groups", "Management groups", "Azure policies", "Azure App Service plans"],
+    a: 2
+  },
+  {
+    q: "Your company plans to migrate its on-premises resources to Azure. How can you minimize the impact on users?",
+    o: ["Implement Azure MFA", "Sync all Active Directory accounts to Azure AD", "Ask all users to change passwords", "Create guest accounts for each user"],
+    a: 1
+  },
+  {
+    q: "A Basic Azure support plan is recommended when technical support engineers must be available by phone or email. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "A Standard Azure support plan is recommended when technical support engineers must be available by phone or email. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "A Premier Azure support plan is recommended when technical support engineers must be available by phone or email. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "Which Azure support plan provides customer-specific architectural support such as design reviews?",
+    o: ["Premier", "Developer", "Professional Direct", "Standard"],
+    a: 0
+  },
+  {
+    q: "According to the PDF, what is required to use Azure Cost Management?",
+    o: ["A Dev/Test subscription", "Software Assurance", "An Enterprise Agreement (EA)", "A pay-as-you-go subscription"],
+    a: 2
+  },
+  {
+    q: "Your Azure trial account expired. What can you no longer do?",
+    o: ["Create additional Azure AD user accounts", "Start an existing Azure virtual machine", "Access your data stored in Azure", "Access the Azure portal"],
+    a: 1
+  },
+  {
+    q: "You have several virtual machines in an Azure subscription. Can the virtual machines be moved to a new subscription?",
+    o: ["No change is needed", "The virtual machines can be moved to the new subscription", "Only if they are in the same resource group", "Only if they run Windows Server 2016"],
+    a: 1
+  },
+  {
+    q: "Removing unused Azure Active Directory user accounts reduces Azure costs. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "Removing unused public IP addresses reduces Azure costs. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "Removing unused Azure Active Directory groups reduces Azure costs. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  } 
+  ];
