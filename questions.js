@@ -755,5 +755,20 @@ const questionBank = [
   ],
   a: [0, 1]
 },
+{
+  type: "drag",
+  q: "Match each requirement with the correct Azure service.",
+  items: [
+    "Run code without managing servers",
+    "Store secrets securely",
+    "Host web applications"
+  ],
+  o: [
+    "Azure Functions",
+    "Azure Key Vault",
+    "Azure App Service"
+  ],
+  a: [0, 1, 2]
+},
 ];
 
