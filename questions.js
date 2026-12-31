@@ -769,7 +769,7 @@ const questionBank = [
     "Azure App Service"
   ],
   a: [0, 1, 2]
-}
+},
 {
   q: "Which Azure service provides a globally distributed database?",
   o: ["Azure SQL Database", "Azure Cosmos DB", "Azure Files", "Azure Blob Storage"],
