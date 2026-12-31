@@ -769,6 +769,112 @@ const questionBank = [
     "Azure App Service"
   ],
   a: [0, 1, 2]
+}
+{
+  q: "Which Azure service provides a globally distributed database?",
+  o: ["Azure SQL Database", "Azure Cosmos DB", "Azure Files", "Azure Blob Storage"],
+  a: 1
 },
+{
+  q: "Which Azure service provides virtual networking?",
+  o: ["Azure Virtual Network", "Azure Functions", "Azure Monitor", "Azure Key Vault"],
+  a: 0
+},
+{
+  q: "Which Azure service helps protect against DDoS attacks?",
+  o: ["Azure DDoS Protection", "Azure Cost Management", "Azure Advisor", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure service is used to manage and deploy Kubernetes clusters?",
+  o: ["Azure Functions", "Azure Kubernetes Service", "Azure App Service", "Azure Logic Apps"],
+  a: 1
+},
+{
+  q: "Which Azure service provides recommendations for improving Azure resources?",
+  o: ["Azure Advisor", "Azure Firewall", "Azure DNS", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service monitors application performance?",
+  o: ["Azure Application Insights", "Azure Key Vault", "Azure Policy", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Azure service provides centralized identity management?",
+  o: ["Microsoft Entra ID", "Azure Storage", "Azure Monitor", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure service helps enforce organizational standards?",
+  o: ["Azure Policy", "Azure Functions", "Azure DNS", "Azure Virtual Machines"],
+  a: 0
+},
+{
+  q: "Which Azure service provides protection for web applications against common attacks?",
+  o: ["Web Application Firewall (WAF)", "Azure Files", "Azure Advisor", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure storage service is best for storing unstructured object data?",
+  o: ["Azure Blob Storage", "Azure Queue Storage", "Azure Disk Storage", "Azure Table Storage"],
+  a: 0
+},
+{
+  q: "Which Azure service provides managed relational database services?",
+  o: ["Azure SQL Database", "Azure Blob Storage", "Azure Virtual Network", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service can automate workflows between applications?",
+  o: ["Azure Logic Apps", "Azure Bastion", "Azure Firewall", "Azure Load Balancer"],
+  a: 0
+},
+{
+  q: "Which Azure service distributes incoming network traffic across virtual machines?",
+  o: ["Azure Load Balancer", "Azure Key Vault", "Azure Policy", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure service provides secure access to virtual machines through a browser?",
+  o: ["Azure Bastion", "Azure DNS", "Azure Files", "Azure Monitor"],
+  a: 0
+},
+{
+  q: "Which Azure service is used to create and manage private DNS zones?",
+  o: ["Azure DNS", "Azure Firewall", "Azure Backup", "Azure Functions"],
+  a: 0
+},
+{
+  q: "Which Azure service helps estimate the cost of Azure resources before deployment?",
+  o: ["Azure Pricing Calculator", "Azure Monitor", "Azure Advisor", "Azure Policy"],
+  a: 0
+},
+{
+  q: "Which Azure service helps analyze and manage cloud spending?",
+  o: ["Microsoft Cost Management", "Azure Key Vault", "Azure Kubernetes Service", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "What is an Azure Resource Group?",
+  o: [
+    "A logical container for Azure resources",
+    "A physical data center",
+    "A type of virtual machine",
+    "A network security device"
+  ],
+  a: 0
+},
+{
+  q: "Which cloud deployment model combines public cloud and private cloud?",
+  o: ["Hybrid cloud", "Public cloud", "Private cloud", "Community cloud"],
+  a: 0
+},
+{
+  q: "Which Azure service provides centralized logging and security analysis?",
+  o: ["Microsoft Sentinel", "Azure Files", "Azure DNS", "Azure App Service"],
+  a: 0
+},
+
 ];
 
