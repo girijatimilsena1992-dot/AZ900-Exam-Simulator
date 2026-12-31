@@ -49,16 +49,10 @@ button:hover{background:#003d7a}
 <button onclick="location.reload()">Back to Home</button>
 </div>
 </main>
+  <script src="questions.js"></script>
 
 <script>
-const questions=[
-{q:"Which cloud model uses resources shared by multiple organizations?",o:["Private cloud","Public cloud","Hybrid cloud","On-premises"],a:1},
-{q:"Which Azure service provides virtual machines?",o:["Azure Functions","Azure Virtual Machines","Azure Blob Storage","Azure DNS"],a:1},
-{q:"Which service is used for object storage?",o:["Azure Blob Storage","Azure SQL Database","Azure Virtual Network","Azure Monitor"],a:0},
-{q:"Which cloud service model gives the customer control over the operating system?",o:["SaaS","PaaS","IaaS","Serverless"],a:2},
-{q:"Which Azure service helps monitor application performance?",o:["Azure Monitor","Azure Policy","Azure DNS","Azure Files"],a:0}
-];
-
+const questions=questionBank;
 let list=[],index=0,answers=[],mode="",seconds=3600,timerId=null;
 
 function start(selected){
