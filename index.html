@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZ-900 Exam Simulator</title>
+
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f0f5fb;margin:0;color:#172b4d}
@@ -14,19 +15,25 @@ button{background:#0756a8;color:white;border:0;padding:12px 18px;margin:6px;bord
 button:hover{background:#003d7a}
 .option{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:7px;cursor:pointer}
 .option:has(input:checked){background:#dcecff;border-color:#0756a8}
-.hotspot-item{padding:14px;margin:12px 0;border:1px solid #ccc;border-radius:7px;border-radius:8px}
+.hotspot-item,.drop-zone{padding:14px;margin:12px 0;border:1px solid #ccc;border-radius:8px}
 .hotspot-item select{display:block;margin-top:10px;padding:12px;width:100%;max-width:450px}
 #feedback{font-weight:bold;margin:15px 0}
 #timer{color:#b42318;font-weight:bold}
 .hidden{display:none}
 .review-item{border-bottom:1px solid #ddd;padding:15px 0}
+.drag-bank{padding:12px;margin:12px 0;border:2px dashed #0756a8;border-radius:8px;min-height:60px}
+.drag-option{display:inline-block;background:#dcecff;padding:12px;margin:6px;border:1px solid #0756a8;border-radius:7px;cursor:grab}
+.drop-zone{border:2px dashed #0756a8;min-height:75px}
+.drop-zone strong{display:block;margin-bottom:10px}
+.drop-answer{min-height:25px;background:#f0f5fb;padding:8px;border-radius:5px}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>AZ-900 Exam Simulator</h1>
-<p>Microsoft Azure Fundamentals</p>
+<p>Microsoft Azure Fundamentals Practice Test</p>
 </header>
 
 <main>
@@ -68,6 +75,8 @@ let mode="";
 let seconds=3600;
 let timerId=null;
 let locked=false;
+let dragAnswers=[];
+let selectedDragOption=null;
 
 function start(selected){
 if(typeof questionBank==="undefined"||!questionBank.length){
@@ -89,23 +98,34 @@ document.getElementById("quiz").classList.remove("hidden");
 
 if(mode==="exam"){
 document.getElementById("timer").textContent="Time Left: 60:00";
+
 timerId=setInterval(()=>{
 seconds--;
 let m=Math.floor(seconds/60);
 let s=seconds%60;
+
 document.getElementById("timer").textContent=
 "Time Left: "+m+":"+String(s).padStart(2,"0");
+
 if(seconds<=0)finish();
 },1000);
+
 }else{
 document.getElementById("timer").textContent="";
 }
+
 show();
 }
 
 function show(){
 locked=false;
+selectedDragOption=null;
+
 let q=list[index];
+
+dragAnswers=q.type==="drag"
+?(Array.isArray(answers[index])?[...answers[index]]:Array(q.items.length).fill(null))
+:[];
 
 document.getElementById("number").textContent=
 "Question "+(index+1)+" of "+list.length;
@@ -115,32 +135,69 @@ document.getElementById("question").textContent=q.q;
 let html="";
 
 if(q.type==="multi"){
+
 html="<p><b>Select all correct answers:</b></p>";
+
 html+=q.o.map((option,i)=>`
 <label class="option">
-<input type="checkbox" name="answer" value="${i}">
+<input type="checkbox" name="answer" value="${i}"
+${Array.isArray(answers[index])&&answers[index].includes(i)?"checked":""}>
 ${option}
 </label>`).join("");
 
 }else if(q.type==="hotspot"){
-html="<p><b>Select the correct answer for each requirement:</b></p>";
+
+html="<p><b>Select an answer for each requirement:</b></p>";
+
 html+=q.items.map((item,i)=>`
 <div class="hotspot-item">
 <strong>${item}</strong>
 <select class="hotspot-select" data-index="${i}">
 <option value="">Select an answer</option>
 ${q.o.map((option,j)=>`
-<option value="${j}">${option}</option>
-`).join("")}
+<option value="${j}"
+${Array.isArray(answers[index])&&answers[index][i]===j?"selected":""}>
+${option}
+</option>`).join("")}
 </select>
 </div>`).join("");
 
+}else if(q.type==="drag"){
+
+html="<p><b>Drag or click an answer into the correct requirement:</b></p>";
+
+html+='<div class="drag-bank" id="dragBank">';
+
+html+=q.o.map((option,i)=>`
+<div class="drag-option" draggable="true"
+data-option="${i}"
+onclick="chooseDrag(${i})"
+ondragstart="dragStart(event,${i})">
+${option}
+</div>`).join("");
+
+html+="</div>";
+
+html+=q.items.map((item,i)=>`
+<div class="drop-zone"
+ondragover="event.preventDefault()"
+ondrop="dropAnswer(event,${i})"
+onclick="placeDrag(${i})">
+<strong>${item}</strong>
+<div class="drop-answer" id="drop${i}">
+${dragAnswers[i]===null?"Drop answer here":q.o[dragAnswers[i]]}
+</div>
+</div>`).join("");
+
 }else{
+
 html=q.o.map((option,i)=>`
 <label class="option">
-<input type="radio" name="answer" value="${i}">
+<input type="radio" name="answer" value="${i}"
+${answers[index]===i?"checked":""}>
 ${option}
 </label>`).join("");
+
 }
 
 document.getElementById("options").innerHTML=html;
@@ -152,6 +209,7 @@ document.getElementById("submit").classList.toggle("hidden",mode!=="exam");
 }
 
 function selected(){
+
 let q=list[index];
 
 if(q.type==="multi"){
@@ -164,6 +222,10 @@ return [...document.querySelectorAll(".hotspot-select")]
 .map(x=>x.value===""?null:Number(x.value));
 }
 
+if(q.type==="drag"){
+return [...dragAnswers];
+}
+
 let x=document.querySelector('input[name="answer"]:checked');
 return x?Number(x.value):null;
 }
@@ -174,18 +236,70 @@ answers[index]=selected();
 }
 });
 
+function dragStart(event,option){
+event.dataTransfer.setData("text/plain",String(option));
+}
+
+function dropAnswer(event,target){
+event.preventDefault();
+let option=Number(event.dataTransfer.getData("text/plain"));
+assignDrag(target,option);
+}
+
+function chooseDrag(option){
+selectedDragOption=option;
+
+document.querySelectorAll(".drag-option").forEach(el=>{
+el.style.outline="none";
+});
+
+let chosen=document.querySelector(
+'.drag-option[data-option="'+option+'"]'
+);
+
+if(chosen)chosen.style.outline="3px solid #0756a8";
+}
+
+function placeDrag(target){
+if(selectedDragOption===null)return;
+
+assignDrag(target,selectedDragOption);
+selectedDragOption=null;
+
+document.querySelectorAll(".drag-option").forEach(el=>{
+el.style.outline="none";
+});
+}
+
+function assignDrag(target,option){
+let q=list[index];
+
+dragAnswers[target]=option;
+answers[index]=[...dragAnswers];
+
+let answerBox=document.getElementById("drop"+target);
+
+if(answerBox){
+answerBox.textContent=q.o[option];
+}
+}
+
 function isCorrect(answer,correct,type){
+
 if(answer===null)return false;
 
 if(type==="multi"){
 if(!Array.isArray(answer)||!Array.isArray(correct))return false;
+
 let a=[...answer].sort((x,y)=>x-y);
 let b=[...correct].sort((x,y)=>x-y);
+
 return a.length===b.length&&a.every((v,i)=>v===b[i]);
 }
 
-if(type==="hotspot"){
+if(type==="hotspot"||type==="drag"){
 if(!Array.isArray(answer)||!Array.isArray(correct))return false;
+
 return answer.length===correct.length&&
 answer.every((v,i)=>v!==null&&v===correct[i]);
 }
@@ -194,12 +308,16 @@ return answer===correct;
 }
 
 function formatAnswer(q,answer){
+
 if(answer===null)return "Not answered";
 
-if(q.type==="hotspot"){
+if(q.type==="hotspot"||q.type==="drag"){
+
 if(!Array.isArray(answer))return "Not answered";
+
 return q.items.map((item,i)=>
-item+": "+(answer[i]===null?"Not answered":q.o[answer[i]])
+item+": "+(answer[i]===null||answer[i]===undefined
+?"Not answered":q.o[answer[i]])
 ).join("<br>");
 }
 
@@ -212,16 +330,22 @@ return q.o[answer];
 }
 
 function formatCorrect(q){
-if(q.type==="hotspot"){
-return q.items.map((item,i)=>item+": "+q.o[q.a[i]]).join("<br>");
+
+if(q.type==="hotspot"||q.type==="drag"){
+return q.items.map((item,i)=>
+item+": "+q.o[q.a[i]]
+).join("<br>");
 }
+
 if(q.type==="multi"){
 return q.a.map(v=>q.o[v]).join(", ");
 }
+
 return q.o[q.a];
 }
 
 function checkAnswer(){
+
 if(locked)return;
 
 let q=list[index];
@@ -230,6 +354,7 @@ let answer=selected();
 if(answer===null||
 (Array.isArray(answer)&&
 (answer.length===0||answer.some(v=>v===null)))){
+
 alert("Please answer the question.");
 return;
 }
@@ -247,6 +372,7 @@ document.getElementById("next").classList.remove("hidden");
 }
 
 function nextQuestion(){
+
 if(index<list.length-1){
 index++;
 show();
@@ -256,12 +382,14 @@ finish();
 }
 
 function finish(){
+
 if(document.getElementById("quiz").classList.contains("hidden"))return;
 
 if(mode==="exam"){
 let current=selected();
+
 if(current!==null&&
-(!Array.isArray(current)||current.length>0)){
+(!Array.isArray(current)||current.some(v=>v!==null))){
 answers[index]=current;
 }
 }
@@ -281,6 +409,7 @@ document.getElementById("score").textContent=
 "Score: "+correct+"/"+list.length+" ("+percent+"%)";
 
 document.getElementById("review").innerHTML=list.map((q,i)=>{
+
 let right=isCorrect(answers[i],q.a,q.type);
 
 return `
@@ -292,6 +421,7 @@ ${right?"Correct":"Incorrect"}
 Your answer: ${formatAnswer(q,answers[i])}<br>
 Correct answer: ${formatCorrect(q)}
 </div>`;
+
 }).join("");
 }
 </script>
