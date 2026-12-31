@@ -876,5 +876,121 @@ const questionBank = [
   a: 0
 },
 
+
+{
+  q: "Which Azure service provides a dedicated private connection to Azure without using the public Internet?",
+  o: ["Azure ExpressRoute", "Azure VPN Gateway", "Azure DNS", "Azure Load Balancer"],
+  a: 0
+},
+{
+  q: "Which Azure service protects against network-level DDoS attacks?",
+  o: ["Azure DDoS Protection", "Azure Advisor", "Azure Backup", "Azure Monitor"],
+  a: 0
+},
+{
+  q: "Which Azure service allows you to manage access to Azure resources using roles?",
+  o: ["Azure RBAC", "Azure DNS", "Azure Files", "Azure Functions"],
+  a: 0
+},
+{
+  q: "What is the purpose of an Azure availability set?",
+  o: [
+    "To protect VMs from hardware failures within a data center",
+    "To reduce storage costs",
+    "To manage user identities",
+    "To encrypt network traffic"
+  ],
+  a: 0
+},
+{
+  q: "Which Azure service provides a platform for hosting APIs?",
+  o: ["Azure API Management", "Azure Backup", "Azure Policy", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service helps automate infrastructure deployment using templates?",
+  o: ["Azure Resource Manager (ARM)", "Azure Monitor", "Azure Advisor", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which Azure service provides a message broker for enterprise applications?",
+  o: ["Azure Service Bus", "Azure Blob Storage", "Azure DNS", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service provides event routing between applications?",
+  o: ["Azure Event Grid", "Azure Files", "Azure Key Vault", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure service provides a managed Redis-compatible cache?",
+  o: ["Azure Managed Redis", "Azure Monitor", "Azure Policy", "Azure VPN Gateway"],
+  a: 0
+},
+{
+  q: "Which Azure service allows you to run SQL Server in a virtual machine?",
+  o: ["Azure Virtual Machines", "Azure Functions", "Azure Logic Apps", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service provides managed Kubernetes?",
+  o: ["Azure Kubernetes Service (AKS)", "Azure Container Registry", "Azure Files", "Azure Monitor"],
+  a: 0
+},
+{
+  q: "Which Azure service stores and manages encryption keys?",
+  o: ["Azure Key Vault", "Azure Advisor", "Azure DNS", "Azure Load Balancer"],
+  a: 0
+},
+{
+  q: "Which Azure feature helps ensure that resources are deployed consistently?",
+  o: ["ARM templates", "Resource locks", "Azure DNS", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Azure service provides centralized security monitoring and threat detection?",
+  o: ["Microsoft Defender for Cloud", "Azure Files", "Azure DNS", "Azure App Service"],
+  a: 0
+},
+{
+  q: "Which Azure service provides identity governance and privileged access management?",
+  o: ["Microsoft Entra ID", "Azure Blob Storage", "Azure Monitor", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which cloud service model gives customers control over the operating system and applications?",
+  o: ["IaaS", "PaaS", "SaaS", "FaaS"],
+  a: 0
+},
+{
+  q: "Which cloud service model provides a managed platform for application development?",
+  o: ["PaaS", "IaaS", "SaaS", "On-premises"],
+  a: 0
+},
+{
+  q: "Which cloud service model provides ready-to-use software over the Internet?",
+  o: ["SaaS", "IaaS", "PaaS", "Private cloud"],
+  a: 0
+},
+{
+  q: "What does scalability mean in cloud computing?",
+  o: [
+    "Increasing or decreasing resources to meet demand",
+    "Encrypting all stored data",
+    "Creating user accounts",
+    "Moving data between regions"
+  ],
+  a: 0
+},
+{
+  q: "What does high availability help ensure?",
+  o: [
+    "Services remain accessible with minimal downtime",
+    "Resources are always free",
+    "Users never need passwords",
+    "Data is never backed up"
+  ],
+  a: 0
+},
 ];
 
