@@ -548,4 +548,156 @@ const questionBank = [
     o: ["Yes", "No"],
     a: 0
   },
- ];
+ 
+{
+  q: "Which Azure service provides recommendations for improving security, performance, and cost?",
+  o: ["Azure Advisor", "Azure Monitor", "Azure Policy", "Azure DevOps"],
+  a: 0
+},
+{
+  q: "Which Azure service helps protect web applications from common web-based attacks?",
+  o: ["Azure Bastion", "Azure Web Application Firewall", "Azure DNS", "Azure Files"],
+  a: 1
+},
+{
+  q: "Which Azure service provides a private connection between an on-premises network and Azure?",
+  o: ["Azure VPN Gateway", "Azure Load Balancer", "Azure Traffic Manager", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service translates domain names into IP addresses?",
+  o: ["Azure Firewall", "Azure DNS", "Azure Monitor", "Azure Key Vault"],
+  a: 1
+},
+{
+  q: "Which Azure service distributes incoming network traffic across multiple virtual machines?",
+  o: ["Azure Load Balancer", "Azure Key Vault", "Azure Policy", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure service allows you to securely connect to a virtual machine through the Azure portal without a public IP address on the VM?",
+  o: ["Azure Bastion", "Azure DNS", "Azure Storage", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure service is used to store and manage container images?",
+  o: ["Azure Container Registry", "Azure Functions", "Azure App Service", "Azure Monitor"],
+  a: 0
+},
+{
+  q: "Which Azure service runs containers without managing virtual machines?",
+  o: ["Azure Container Instances", "Azure Virtual Machines", "Azure Files", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service is designed to build, test, and deploy applications?",
+  o: ["Azure DevOps", "Azure Policy", "Azure DNS", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure service provides a globally distributed database with low latency?",
+  o: ["Azure Cosmos DB", "Azure Files", "Azure Queue Storage", "Azure Backup"],
+  a: 0
+},
+{
+  q: "Which Azure storage service is designed to store unstructured data such as images and videos?",
+  o: ["Azure Blob Storage", "Azure Queue Storage", "Azure Table Storage", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Azure storage service provides managed file shares?",
+  o: ["Azure Files", "Azure Blob Storage", "Azure Queue Storage", "Azure Table Storage"],
+  a: 0
+},
+{
+  q: "Which Azure storage service is used to store messages for asynchronous processing?",
+  o: ["Azure Queue Storage", "Azure Files", "Azure Blob Storage", "Azure Disk Storage"],
+  a: 0
+},
+{
+  q: "Which Azure storage service provides non-relational structured data storage using key attributes?",
+  o: ["Azure Table Storage", "Azure Files", "Azure Blob Storage", "Azure Disk Storage"],
+  a: 0
+},
+{
+  q: "Which Azure service helps protect data by creating backup copies?",
+  o: ["Azure Backup", "Azure Monitor", "Azure DNS", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure service provides disaster recovery for virtual machines?",
+  o: ["Azure Site Recovery", "Azure Key Vault", "Azure Policy", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which Azure service helps manage secrets, keys, and certificates?",
+  o: ["Azure Key Vault", "Azure Monitor", "Azure Advisor", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Microsoft Entra ID feature requires users to provide more than one form of verification?",
+  o: ["Multi-Factor Authentication", "Single sign-on", "Conditional Access", "Password reset"],
+  a: 0
+},
+{
+  q: "Which Microsoft Entra ID feature allows users to access multiple applications with one sign-in?",
+  o: ["Single sign-on", "Multi-Factor Authentication", "Azure Policy", "Resource locks"],
+  a: 0
+},
+{
+  q: "Which Azure service helps enforce organizational rules across resources?",
+  o: ["Azure Policy", "Azure DNS", "Azure Files", "Azure Functions"],
+  a: 0
+},
+{
+  q: "Which Azure feature prevents accidental deletion or modification of resources?",
+  o: ["Resource locks", "Tags", "Availability zones", "Load balancers"],
+  a: 0
+},
+{
+  q: "Which Azure feature organizes resources using name-value pairs?",
+  o: ["Tags", "Locks", "Regions", "Availability sets"],
+  a: 0
+},
+{
+  q: "Which Azure service provides information about planned maintenance and service incidents?",
+  o: ["Azure Service Health", "Azure Key Vault", "Azure DNS", "Azure DevOps"],
+  a: 0
+},
+{
+  q: "Which Azure service collects and analyzes telemetry from applications?",
+  o: ["Azure Application Insights", "Azure Files", "Azure Policy", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service provides serverless event-driven code execution?",
+  o: ["Azure Functions", "Azure Virtual Machines", "Azure Files", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which Azure service hosts web applications without requiring you to manage the underlying infrastructure?",
+  o: ["Azure App Service", "Azure Virtual Machines", "Azure Disk Storage", "Azure VPN Gateway"],
+  a: 0
+},
+{
+  q: "Which cloud deployment model uses resources dedicated to a single organization?",
+  o: ["Private cloud", "Public cloud", "Hybrid cloud", "Community cloud"],
+  a: 0
+},
+{
+  q: "Which cloud model combines public cloud services with private cloud or on-premises infrastructure?",
+  o: ["Hybrid cloud", "Public cloud", "Private cloud", "Community cloud"],
+  a: 0
+},
+{
+  q: "Which expenditure model involves purchasing physical servers and infrastructure in advance?",
+  o: ["Capital expenditure (CapEx)", "Operational expenditure (OpEx)", "Elastic expenditure", "Variable expenditure"],
+  a: 0
+},
+{
+  q: "Which Azure tool estimates the cost of Azure products and services before deployment?",
+  o: ["Azure Pricing Calculator", "Azure Advisor", "Azure Monitor", "Azure Service Health"],
+  a: 0
+}
+];
+
