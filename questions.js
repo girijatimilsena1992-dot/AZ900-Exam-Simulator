@@ -218,5 +218,146 @@ const questionBank = [
     q: "Removing unused Azure Active Directory groups reduces Azure costs. Does this meet the goal?",
     o: ["Yes", "No"],
     a: 1
-  } 
-  ];
+  }, 
+ 
+  {
+    q: "You need to create a new Azure virtual machine from an Android laptop. You use the PowerApps portal. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "You need to create a new Azure virtual machine from an Android laptop. You use Bash in Azure Cloud Shell. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "Azure policies provide a common platform for deploying objects to a cloud infrastructure and implementing consistency across the Azure environment.",
+    o: [
+      "No change is needed",
+      "Resource groups provide",
+      "Azure Resource Manager provides",
+      "Management groups provide"
+    ],
+    a: 2
+  },
+  {
+    q: "A team needs to deploy and remove 50 customized virtual machines each week. Which Azure service minimizes administrative effort?",
+    o: [
+      "Azure virtual machine scale sets",
+      "Microsoft Managed Desktop",
+      "Azure DevTest Labs",
+      "Azure Reserved Virtual Machine Instances"
+    ],
+    a: 2
+  },
+  {
+    q: "When delegating permissions to several Azure virtual machines simultaneously, the VMs must be deployed to the same Azure region.",
+    o: [
+      "No change is needed",
+      "By using the same Azure Resource Manager template",
+      "To the same resource group",
+      "To the same availability zone"
+    ],
+    a: 2
+  },
+  {
+    q: "What is the primary benefit of using a public cloud service for servers?",
+    o: [
+      "The public cloud is owned by the public, not a private corporation",
+      "All public cloud resources can be freely accessed by everyone",
+      "The public cloud is a crowd-sourcing solution",
+      "The public cloud is shared by multiple corporations"
+    ],
+    a: 3
+  },
+  {
+    q: "What should you use to evaluate whether your company's Azure environment meets regulatory requirements?",
+    o: [
+      "Compliance Manager from the Security Trust Portal",
+      "The Advisor blade from Azure Policy",
+      "The Knowledge Center website",
+      "The Security Center blade from the Azure portal"
+    ],
+    a: 3
+  },
+  {
+    q: "Which process verifies a user's credentials?",
+    o: [
+      "No change is needed",
+      "Authentication",
+      "Federation",
+      "Ticketing"
+    ],
+    a: 1
+  },
+  {
+    q: "Which Azure solution encrypts administrative credentials during automated server deployment?",
+    o: [
+      "Azure Key Vault",
+      "Azure Multi-Factor Authentication",
+      "Azure Security Center",
+      "Azure Information Protection"
+    ],
+    a: 0
+  },
+  {
+    q: "An Azure Policy does not allow virtual networks in a resource group. What happens to an existing virtual network in that group?",
+    o: [
+      "No change is needed",
+      "It is moved automatically to another resource group",
+      "It continues to function normally",
+      "It becomes a read-only object"
+    ],
+    a: 2
+  },
+  {
+    q: "What can Azure Information Protection encrypt?",
+    o: [
+      "An Azure Storage account",
+      "Documents and email messages",
+      "An Azure SQL database",
+      "Network traffic"
+    ],
+    a: 1
+  },
+  {
+    q: "If a resource group has a delete lock, what must happen before an administrator can delete it?",
+    o: [
+      "No change is needed",
+      "The delete lock must be removed",
+      "An Azure Policy must be modified",
+      "An Azure tag must be added"
+    ],
+    a: 1
+  },
+  {
+    q: "Administrators must only be allowed to create Azure resources in specified regions. What should you create?",
+    o: [
+      "A read-only lock",
+      "A reservation",
+      "An Azure Policy",
+      "A management group"
+    ],
+    a: 2
+  },
+  {
+    q: "A server named FinServer must be on a separate network segment from other servers. Which Azure solution should you recommend?",
+    o: [
+      "A separate resource group for FinServer",
+      "A virtual network for FinServer and another virtual network for the other servers",
+      "A VPN for FinServer and a virtual network gateway for each other server",
+      "One resource group and a resource lock for FinServer"
+    ],
+    a: 1
+  },
+  {
+    q: "What is guaranteed in an Azure Service Level Agreement (SLA) for virtual machines?",
+    o: [
+      "Uptime",
+      "Feature availability",
+      "Bandwidth",
+      "Performance"
+    ],
+    a: 0
+  }
+ ];
