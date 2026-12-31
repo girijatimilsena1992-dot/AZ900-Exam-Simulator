@@ -698,6 +698,36 @@ const questionBank = [
   q: "Which Azure tool estimates the cost of Azure products and services before deployment?",
   o: ["Azure Pricing Calculator", "Azure Advisor", "Azure Monitor", "Azure Service Health"],
   a: 0
-}
+ },
+  {
+    q: "What should a desktop application use to interact with Azure and manage resources?",
+    o: ["Azure Command-Line Interface (CLI)", "APIs", "Azure Resource Manager (ARM) templates", "Azure Cloud Shell"],
+    a: 1
+  },
+  {
+    q: "Your company has 10 departments. Each department needs a different payment option for Azure services. What should you create for each department?",
+    o: ["A subscription", "A container instance", "A resource group", "A reservation"],
+    a: 0
+  },
+  {
+    q: "Azure Key Vault is used to store secrets for Azure Active Directory user accounts. What should replace Azure Active Directory?",
+    o: ["Personally Identifiable Information (PII)", "Server applications", "Azure AD administrative accounts", "No change is needed"],
+    a: 1
+  },
+  {
+    q: "To which type of cloud service should you migrate when using a lift-and-shift migration?",
+    o: ["Software as a Service (SaaS)", "Platform as a Service (PaaS)", "Infrastructure as a Service (IaaS)"],
+    a: 2
+  },
+  {
+    q: "Your company has an Azure subscription with resources in several regions. You need to ensure administrators can only create resources in those regions. What should you use?",
+    o: ["A management group", "An Azure Policy", "A reservation", "A read-only lock"],
+    a: 1
+  },
+  {
+    q: "You have an Azure Storage account named storage1. You need to ensure containers can be created in, but not deleted from, storage1. What should you do?",
+    o: ["Create a delete lock for storage1", "Enable blob soft delete", "Create a ReadOnly lock for storage1", "Enable container soft delete"],
+    a: 0
+  },
 ];
 
