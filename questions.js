@@ -438,5 +438,114 @@ const questionBank = [
       "The Trust Center"
     ],
     a: 3
+  },  {
+    q: "You need to configure an Azure solution that secures websites from attacks and generates reports containing details of attempted attacks. What should you include?",
+    o: [
+      "Azure Firewall",
+      "Network security group (NSG)",
+      "Azure Information Protection",
+      "DDoS protection"
+    ],
+    a: 3
+  },
+  {
+    q: "Which Azure service should you use to view service failure notifications that can affect the availability of a virtual machine?",
+    o: [
+      "Azure Service Fabric",
+      "Azure Monitor",
+      "Azure virtual machines",
+      "Azure Advisor"
+    ],
+    a: 1
+  },
+  {
+    q: "Which type of failure can an Azure availability zone protect against?",
+    o: [
+      "A physical server failure",
+      "An Azure region failure",
+      "A storage failure",
+      "An Azure data center failure"
+    ],
+    a: 3
+  },
+  {
+    q: "One of the benefits of Azure SQL Data Warehouse is that high availability is built into the platform. Is this statement correct?",
+    o: [
+      "No change is needed",
+      "Automatic scaling",
+      "Data compression",
+      "Versioning"
+    ],
+    a: 0
+  },
+  {
+    q: "To ensure that VM1 cannot connect to other virtual machines, VM1 must be deployed to a separate virtual network. Is this statement correct?",
+    o: [
+      "No change is needed",
+      "Run a different operating system",
+      "Be deployed to a separate resource group",
+      "Have two network interfaces"
+    ],
+    a: 0
+  },
+  {
+    q: "An Azure region contains one or more data centers that are connected by using a low-latency network. Is this statement correct?",
+    o: [
+      "No change is needed",
+      "Is found in each country where Microsoft has an office",
+      "Can be found in every country in Europe and the Americas only",
+      "Contains data centers connected by a high-latency network"
+    ],
+    a: 0
+  },
+  {
+    q: "You need to create a new Azure virtual machine from an Android laptop. You use PowerShell in Azure Cloud Shell. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "Your migration plan requires only Platform as a Service (PaaS) solutions. You create an Azure App Service and Azure SQL databases. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "Your migration plan requires only PaaS solutions. You create an Azure App Service and Azure virtual machines that have Microsoft SQL Server installed. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "Your migration plan requires only PaaS solutions. You create an Azure App Service and Azure Storage accounts. Does this meet the goal according to the PDF?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "An application has low usage during the first three weeks of each month and very high usage during the last week. Which Azure Cloud Services benefit supports cost management?",
+    o: [
+      "High availability",
+      "High latency",
+      "Elasticity",
+      "Load balancing"
+    ],
+    a: 2
+  },
+  {
+    q: "You have an on-premises network with 100 servers. You need additional resources while minimizing capital and operational expenditure. What should you recommend?",
+    o: [
+      "A complete migration to the public cloud",
+      "An additional data center",
+      "A private cloud",
+      "A hybrid cloud"
+    ],
+    a: 3
+  },
+  {
+    q: "You need to ensure that services running on Azure virtual machines remain available if a single data center fails. You deploy the VMs to two or more scale sets. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "You need to ensure that services running on Azure virtual machines remain available if a single data center fails. You deploy the VMs to two or more availability zones. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
   }
  ];
