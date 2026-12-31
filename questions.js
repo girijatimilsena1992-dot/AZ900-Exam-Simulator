@@ -359,5 +359,84 @@ const questionBank = [
       "Performance"
     ],
     a: 0
+  },  {
+    q: "An Azure service is available to all Azure customers when it is in public preview. Is this statement correct?",
+    o: [
+      "No change is needed",
+      "Private preview",
+      "Development",
+      "An Enterprise Agreement (EA) subscription"
+    ],
+    a: 0
+  },
+  {
+    q: "You deploy an Azure resource. The resource becomes unavailable for an extended period due to a service outage. What will Microsoft do?",
+    o: [
+      "No change is needed",
+      "Automatically migrate the resource to another subscription",
+      "Automatically credit your account",
+      "Send you a coupon code"
+    ],
+    a: 2
+  },
+  {
+    q: "Your company has 10 offices and needs billing reports showing Azure resource utilization for each office. Which Azure Resource Manager feature should you use?",
+    o: [
+      "Tags",
+      "Templates",
+      "Locks",
+      "Policies"
+    ],
+    a: 0
+  },
+  {
+    q: "You need to increase the Azure subscription quota for managed Microsoft SQL Server instances. What should you do?",
+    o: [
+      "Create a service health alert",
+      "Upgrade your support plan",
+      "Modify an Azure policy",
+      "Create a new support request"
+    ],
+    a: 3
+  },
+  {
+    q: "After creating a virtual machine, you need to allow connections from TCP port 8080. Which resource should you modify?",
+    o: [
+      "Network security group (NSG)",
+      "Virtual network gateway",
+      "Virtual network",
+      "Route table"
+    ],
+    a: 0
+  },
+  {
+    q: "Azure Germany can be used by which users?",
+    o: [
+      "Only legal residents of Germany",
+      "Only enterprises registered in Germany",
+      "Only enterprises purchasing Azure licenses from a German partner",
+      "Any user or enterprise that requires its data to reside in Germany"
+    ],
+    a: 3
+  },
+  {
+    q: "If a resource group named RG1 has a delete lock, what must happen before an administrator can delete RG1?",
+    o: [
+      "No change is needed",
+      "The delete lock must be removed",
+      "An Azure policy must be modified",
+      "An Azure tag must be added"
+    ],
+    a: 1
+  },
+  {
+    q: "Your company plans to migrate all on-premises data to Azure. You need to identify whether Azure complies with the company's regional requirements. What should you use?",
+    o: [
+      "The Knowledge Center",
+      "Azure Marketplace",
+      "The Azure portal",
+      "The Trust Center"
+    ],
+    a: 3
   }
  ];
