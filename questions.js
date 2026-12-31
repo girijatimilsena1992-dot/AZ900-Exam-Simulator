@@ -740,5 +740,20 @@ const questionBank = [
   ],
   a: [0, 2]
 },
+{
+  type: "hotspot",
+  q: "Match each requirement with the correct Azure service.",
+  items: [
+    "Run code without managing servers",
+    "Store passwords and secrets securely"
+  ],
+  o: [
+    "Azure Functions",
+    "Azure Key Vault",
+    "Azure Virtual Machines",
+    "Azure Storage"
+  ],
+  a: [0, 1]
+},
 ];
 
