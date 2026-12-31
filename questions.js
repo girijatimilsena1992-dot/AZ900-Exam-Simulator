@@ -97,7 +97,7 @@ const questionBank = [
   {
     q: "An Azure administrator plans to run a PowerShell script that creates Azure resources. The computer runs Chrome OS and uses Azure Cloud Shell. Does this meet the goal?",
     o: ["Yes", "No"],
-    a: 1
+    a: 0
   },
   {
     q: "An Azure administrator plans to run a PowerShell script that creates Azure resources. The computer runs macOS and has PowerShell Core 6.0 installed. Does this meet the goal?",
@@ -127,7 +127,7 @@ const questionBank = [
   {
     q: "Which Azure service should you use to correlate events from multiple resources into a centralized repository?",
     o: ["Azure Event Hubs", "Azure Analysis Services", "Azure Monitor", "Azure Log Analytics"],
-    a: 0
+    a: 3
   },
   {
     q: "You need to ensure that VM1 is accessible from the Internet over HTTP. You modify a DDoS protection plan. Does this meet the goal?",
@@ -228,7 +228,7 @@ const questionBank = [
   {
     q: "You need to create a new Azure virtual machine from an Android laptop. You use Bash in Azure Cloud Shell. Does this meet the goal?",
     o: ["Yes", "No"],
-    a: 1
+    a: 0
   },
   {
     q: "Azure policies provide a common platform for deploying objects to a cloud infrastructure and implementing consistency across the Azure environment.",
@@ -516,7 +516,7 @@ const questionBank = [
   {
     q: "Your migration plan requires only PaaS solutions. You create an Azure App Service and Azure Storage accounts. Does this meet the goal according to the PDF?",
     o: ["Yes", "No"],
-    a: 1
+    a: 0
   },
   {
     q: "An application has low usage during the first three weeks of each month and very high usage during the last week. Which Azure Cloud Services benefit supports cost management?",
@@ -547,5 +547,5 @@ const questionBank = [
     q: "You need to ensure that services running on Azure virtual machines remain available if a single data center fails. You deploy the VMs to two or more availability zones. Does this meet the goal?",
     o: ["Yes", "No"],
     a: 0
-  }
+  },
  ];
