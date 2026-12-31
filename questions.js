@@ -77,5 +77,50 @@ const questionBank = [
       "Hyper-V host"
     ],
     a: 2
-  }
-];
+  },
+  
+  {
+    q: "When planning to migrate a public website to Azure, you must plan to pay monthly usage costs. Is this statement correct?",
+    o: [
+      "No change is needed",
+      "Deploy a VPN",
+      "Pay to transfer all website data to Azure",
+      "Reduce the number of connections to the website"
+    ],
+    a: 0
+  },
+  {
+    q: "An Azure administrator plans to run a PowerShell script that creates Azure resources. The computer runs Linux and has Azure CLI tools installed. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "An Azure administrator plans to run a PowerShell script that creates Azure resources. The computer runs Chrome OS and uses Azure Cloud Shell. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 1
+  },
+  {
+    q: "An Azure administrator plans to run a PowerShell script that creates Azure resources. The computer runs macOS and has PowerShell Core 6.0 installed. Does this meet the goal?",
+    o: ["Yes", "No"],
+    a: 0
+  },
+  {
+    q: "You have an Azure environment with 10 virtual networks and 100 virtual machines. You need to limit inbound traffic to all Azure virtual networks. What should you create?",
+    o: [
+      "One network security group (ASG)",
+      "10 virtual network gateways",
+      "10 Azure ExpressRoute circuits",
+      "One Azure Firewall"
+    ],
+    a: 3
+  },
+  {
+    q: "You plan to map a network drive from several Windows 10 computers to Azure Storage. What should you create?",
+    o: [
+      "An Azure SQL database",
+      "A virtual machine data disk",
+      "A Files service in a storage account",
+      "A Blobs service in a storage account"
+    ],
+    a: 2
+  }];
