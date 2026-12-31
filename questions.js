@@ -729,5 +729,16 @@ const questionBank = [
     o: ["Create a delete lock for storage1", "Enable blob soft delete", "Create a ReadOnly lock for storage1", "Enable container soft delete"],
     a: 0
   },
+{
+  type: "multi",
+  q: "Which two services are PaaS?",
+  o: [
+    "Azure App Service",
+    "Azure Virtual Machines",
+    "Azure SQL Database",
+    "Physical Server"
+  ],
+  a: [0, 2]
+},
 ];
 
