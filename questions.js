@@ -48,5 +48,34 @@ const questionBank = [
       "Serverless"
     ],
     a: 2
+  },  {
+    q: "When implementing a SaaS solution, what are you responsible for configuring?",
+    o: [
+      "High availability",
+      "Scalability rules",
+      "Installing the SaaS solution",
+      "The SaaS solution"
+    ],
+    a: 3
+  },
+  {
+    q: "Which feature ensures that Azure servers remain available if a data center fails?",
+    o: [
+      "Fault tolerance",
+      "Elasticity",
+      "Scalability",
+      "Low latency"
+    ],
+    a: 0
+  },
+  {
+    q: "An organization wants to decommission its data center. Which cloud model should it use?",
+    o: [
+      "Private cloud",
+      "Hybrid cloud",
+      "Public cloud",
+      "Hyper-V host"
+    ],
+    a: 2
   }
 ];
