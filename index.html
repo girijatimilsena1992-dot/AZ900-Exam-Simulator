@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +15,8 @@ button:hover{background:#003d7a}
 .option:has(input:checked){background:#dcecff;border-color:#0756a8}
 #feedback{font-weight:bold;margin:15px 0}
 #timer{color:#b42318;font-weight:bold}
+.hotspot-item{padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:7px}
+.hotspot-item select{display:block;margin-top:10px;padding:10px;width:100%;max-width:400px}
 </style>
 </head>
 <body>
@@ -49,20 +52,25 @@ button:hover{background:#003d7a}
 <button onclick="location.reload()">Back to Home</button>
 </div>
 </main>
-  <script src="questions.js"></script>
+
+<script src="questions.js"></script>
 
 <script>
-const questions=questionBank;
+const questions = questionBank;
 let list=[],index=0,answers=[],mode="",seconds=3600,timerId=null;
 
 function start(selected){
 mode=selected;
+seconds=3600;
 list=[...questions].sort(()=>Math.random()-0.5);
 index=0;
 answers=Array(list.length).fill(null);
+
 document.getElementById("home").hidden=true;
 document.getElementById("quiz").hidden=false;
+
 if(mode==="exam"){
+document.getElementById("timer").textContent="Time Left: 60:00";
 timerId=setInterval(()=>{
 seconds--;
 let m=Math.floor(seconds/60),s=seconds%60;
@@ -76,62 +84,189 @@ show();
 
 function show(){
 let q=list[index];
+
 document.getElementById("number").textContent=
 "Question "+(index+1)+" of "+list.length;
+
 document.getElementById("question").textContent=q.q;
-document.getElementById("options").innerHTML=q.o.map((x,i)=>
-`<label class="option"><input type="radio" name="answer" value="${i}" ${answers[index]===i?"checked":""}> ${x}</label>`
-).join("");
+
+let html="";
+
+if(q.type==="multi"){
+html="<p><b>Select all correct answers:</b></p>";
+html+=q.o.map((x,i)=>`
+<label class="option">
+<input type="checkbox" name="answer" value="${i}"
+${Array.isArray(answers[index])&&answers[index].includes(i)?"checked":""}>
+${x}
+</label>`).join("");
+
+}else if(q.type==="hotspot"){
+html="<p><b>Select an answer for each requirement:</b></p>";
+html+=q.items.map((item,i)=>`
+<div class="hotspot-item">
+<strong>${item}</strong>
+<select class="hotspot-select" data-index="${i}">
+<option value="">Select an answer</option>
+${q.o.map((x,j)=>`
+<option value="${j}"
+${Array.isArray(answers[index])&&answers[index][i]===j?"selected":""}>
+${x}
+</option>`).join("")}
+</select>
+</div>`).join("");
+
+}else{
+html=q.o.map((x,i)=>`
+<label class="option">
+<input type="radio" name="answer" value="${i}"
+${answers[index]===i?"checked":""}>
+${x}
+</label>`).join("");
+}
+
+document.getElementById("options").innerHTML=html;
 document.getElementById("feedback").textContent="";
 document.getElementById("check").hidden=mode==="exam";
-document.getElementById("next").hidden=mode==="practice";
-document.getElementById("submit").hidden=mode==="practice";
-if(mode==="practice"){
 document.getElementById("next").hidden=true;
+document.getElementById("submit").hidden=mode!=="exam";
+
+if(mode==="practice"){
 document.getElementById("check").hidden=false;
 }
 }
 
 function selected(){
+let q=list[index];
+
+if(q.type==="multi"){
+return [...document.querySelectorAll('input[name="answer"]:checked')]
+.map(x=>Number(x.value));
+}
+
+if(q.type==="hotspot"){
+return [...document.querySelectorAll(".hotspot-select")]
+.map(x=>x.value===""?null:Number(x.value));
+}
+
 let x=document.querySelector('input[name="answer"]:checked');
 return x?Number(x.value):null;
 }
 
+document.getElementById("options").addEventListener("change",()=>{
+if(mode==="exam"){
+answers[index]=selected();
+}
+});
+
+function isCorrect(answer,correct,type){
+if(answer===null)return false;
+
+if(type==="multi"){
+if(!Array.isArray(answer)||!Array.isArray(correct))return false;
+return answer.length===correct.length&&
+[...answer].sort().every((v,i)=>v===[...correct].sort()[i]);
+}
+
+if(type==="hotspot"){
+if(!Array.isArray(answer)||!Array.isArray(correct))return false;
+return answer.length===correct.length&&
+answer.every((v,i)=>v===correct[i]);
+}
+
+return answer===correct;
+}
+
+function formatAnswer(q,answer){
+if(answer===null)return "Not answered";
+
+if(q.type==="hotspot"){
+if(!Array.isArray(answer))return "Not answered";
+return answer.map((v,i)=>
+q.items[i]+": "+(v===null?"Not answered":q.o[v])
+).join("<br>");
+}
+
+if(q.type==="multi"){
+if(!Array.isArray(answer)||answer.length===0)return "Not answered";
+return answer.map(v=>q.o[v]).join(", ");
+}
+
+return q.o[answer];
+}
+
+function formatCorrect(q){
+if(q.type==="hotspot"){
+return q.a.map((v,i)=>q.items[i]+": "+q.o[v]).join("<br>");
+}
+if(q.type==="multi"){
+return q.a.map(v=>q.o[v]).join(", ");
+}
+return q.o[q.a];
+}
+
 function checkAnswer(){
 let a=selected();
-if(a===null){alert("Please select an answer.");return;}
+let q=list[index];
+
+if(a===null||(Array.isArray(a)&&
+(a.length===0||a.some(v=>v===null)))){
+alert("Please answer the question.");
+return;
+}
+
 answers[index]=a;
-let correct=list[index].a;
+
+let correct=isCorrect(a,q.a,q.type);
+
 document.getElementById("feedback").textContent=
-a===correct?"✅ Correct!":"❌ Incorrect. Correct answer: "+list[index].o[correct];
+correct?"✅ Correct!":"❌ Incorrect. Correct answer: "+formatCorrect(q);
+
 document.getElementById("check").hidden=true;
 document.getElementById("next").hidden=false;
 }
 
 function nextQuestion(){
 index++;
-if(index>=list.length){finish();return;}
+if(index>=list.length){
+finish();
+return;
+}
 show();
 }
 
-document.getElementById("options").addEventListener("change",()=>{
-if(mode!=="exam")return;
-answers[index]=selected();
-});
-
 function finish(){
+if(document.getElementById("quiz").hidden)return;
+
 clearInterval(timerId);
-if(mode==="exam")answers[index]=selected()??answers[index];
+
+if(mode==="exam"){
+answers[index]=selected();
+}
+
 document.getElementById("quiz").hidden=true;
 document.getElementById("result").hidden=false;
-let correct=answers.filter((a,i)=>a===list[i].a).length;
+
+let correct=answers.filter((a,i)=>
+isCorrect(a,list[i].a,list[i].type)
+).length;
+
 document.getElementById("score").textContent=
-"Score: "+correct+"/"+list.length+" ("+Math.round(correct/list.length*100)+"%)";
-document.getElementById("review").innerHTML=list.map((q,i)=>
-`<p><b>${i+1}. ${q.q}</b><br>
-Your answer: ${answers[i]===null?"Not answered":q.o[answers[i]]}<br>
-Correct answer: ${q.o[q.a]}</p>`
-).join("");
+"Score: "+correct+"/"+list.length+
+" ("+Math.round(correct/list.length*100)+"%)";
+
+document.getElementById("review").innerHTML=list.map((q,i)=>{
+let right=isCorrect(answers[i],q.a,q.type);
+return `
+<div style="border-bottom:1px solid #ddd;padding:12px 0">
+<b>${i+1}. ${q.q}</b><br>
+<span style="color:${right?"green":"red"}">
+${right?"Correct":"Incorrect"}
+</span><br>
+Your answer: ${formatAnswer(q,answers[i])}<br>
+Correct answer: ${formatCorrect(q)}
+</div>`;
+}).join("");
 }
 </script>
 </body>
