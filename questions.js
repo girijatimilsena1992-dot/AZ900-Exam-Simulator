@@ -992,5 +992,255 @@ const questionBank = [
   ],
   a: 0
 },
+{
+  q: "Which Azure service provides recommendations to improve Azure resources?",
+  o: ["Azure Monitor", "Azure Advisor", "Azure Policy", "Azure Sentinel"],
+  a: 1
+},
+{
+  q: "Which Azure service protects against distributed denial-of-service attacks?",
+  o: ["Azure Firewall", "Azure DDoS Protection", "Azure Bastion", "Azure VPN Gateway"],
+  a: 1
+},
+{
+  q: "Which Azure service is used to manage secrets, keys, and certificates?",
+  o: ["Azure Key Vault", "Azure Storage", "Azure Monitor", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which cloud model combines public and private cloud environments?",
+  o: ["Public cloud", "Private cloud", "Hybrid cloud", "Community cloud"],
+  a: 2
+},
+{
+  q: "Which Azure service provides virtual machines?",
+  o: ["Azure Functions", "Azure Virtual Machines", "Azure Logic Apps", "Azure DNS"],
+  a: 1
+},
+{
+  q: "Which Azure service provides serverless code execution?",
+  o: ["Azure Functions", "Azure Virtual Network", "Azure Files", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which Azure service is used for monitoring application performance?",
+  o: ["Azure Application Insights", "Azure Policy", "Azure Key Vault", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service provides centralized identity management?",
+  o: ["Microsoft Entra ID", "Azure Monitor", "Azure Storage", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure service helps enforce organizational standards?",
+  o: ["Azure Policy", "Azure Bastion", "Azure Functions", "Azure CDN"],
+  a: 0
+},
+{
+  q: "Which Azure service provides private network connectivity between Azure resources?",
+  o: ["Azure Virtual Network", "Azure DNS", "Azure Advisor", "Azure Cost Management"],
+  a: 0
+},
+{
+  q: "Which Azure storage service is designed for unstructured object data?",
+  o: ["Azure Blob Storage", "Azure Queue Storage", "Azure Table Storage", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Azure service provides managed relational database services?",
+  o: ["Azure SQL Database", "Azure Blob Storage", "Azure Queue Storage", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service can distribute incoming network traffic?",
+  o: ["Azure Load Balancer", "Azure Key Vault", "Azure Policy", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure service provides secure RDP and SSH access to virtual machines?",
+  o: ["Azure Bastion", "Azure DNS", "Azure Files", "Azure Monitor"],
+  a: 0
+},
+{
+  q: "Which Azure service translates domain names into IP addresses?",
+  o: ["Azure DNS", "Azure Firewall", "Azure Advisor", "Azure Functions"],
+  a: 0
+},
+{
+  q: "Which Azure tool estimates the cost of Azure services?",
+  o: ["Pricing Calculator", "Azure Monitor", "Azure Policy", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service helps analyze and manage cloud spending?",
+  o: ["Microsoft Cost Management", "Azure Key Vault", "Azure DNS", "Azure Functions"],
+  a: 0
+},
+{
+  q: "What is an Azure Resource Group?",
+  o: ["A logical container for resources", "A physical server", "A database engine", "A networking protocol"],
+  a: 0
+},
+{
+  q: "Which cloud benefit allows resources to increase or decrease based on demand?",
+  o: ["Scalability", "Governance", "Compliance", "Encryption"],
+  a: 0
+},
+{
+  q: "Which cloud benefit means a service can continue operating during failures?",
+  o: ["High availability", "Low latency", "Elasticity", "Governance"],
+  a: 0
+},
+{
+  q: "Which Azure service provides a dedicated private connection to Azure?",
+  o: ["Azure ExpressRoute", "Azure DNS", "Azure Functions", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Azure service provides protection against malicious traffic at the network edge?",
+  o: ["Azure DDoS Protection", "Azure Storage", "Azure Advisor", "Azure SQL"],
+  a: 0
+},
+{
+  q: "Which Azure feature controls what users can do with resources?",
+  o: ["Azure RBAC", "Azure DNS", "Azure CDN", "Azure Monitor"],
+  a: 0
+},
+{
+  q: "Which feature helps protect virtual machines from hardware failures?",
+  o: ["Availability Sets", "Resource Tags", "Azure DNS", "Azure Policy"],
+  a: 0
+},
+{
+  q: "Which Azure service manages APIs?",
+  o: ["Azure API Management", "Azure Files", "Azure Bastion", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which technology is used to deploy Azure resources using templates?",
+  o: ["Azure Resource Manager", "Azure DNS", "Azure Monitor", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which Azure service provides enterprise messaging between applications?",
+  o: ["Azure Service Bus", "Azure Blob Storage", "Azure DNS", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service supports event-based application architecture?",
+  o: ["Azure Event Grid", "Azure Files", "Azure Firewall", "Azure Policy"],
+  a: 0
+},
+{
+  q: "Which Azure service provides managed Kubernetes?",
+  o: ["Azure Kubernetes Service", "Azure Functions", "Azure SQL Database", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which service helps protect cloud workloads from security threats?",
+  o: ["Microsoft Defender for Cloud", "Azure DNS", "Azure Files", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which cloud service model provides a complete application to users?",
+  o: ["SaaS", "IaaS", "PaaS", "On-premises"],
+  a: 0
+},
+{
+  q: "Which cloud service model provides a platform for application development?",
+  o: ["PaaS", "IaaS", "SaaS", "DaaS"],
+  a: 0
+},
+{
+  q: "Which cloud service model provides virtualized computing resources?",
+  o: ["IaaS", "SaaS", "PaaS", "FaaS"],
+  a: 0
+},
+{
+  q: "Which Azure service provides content delivery closer to users?",
+  o: ["Azure CDN", "Azure Key Vault", "Azure Policy", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service stores files accessible through SMB?",
+  o: ["Azure Files", "Azure Queue Storage", "Azure DNS", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure storage service stores messages in queues?",
+  o: ["Queue Storage", "Blob Storage", "File Storage", "Disk Storage"],
+  a: 0
+},
+{
+  q: "Which Azure service provides NoSQL key-value and document storage?",
+  o: ["Azure Cosmos DB", "Azure SQL Database", "Azure Files", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service collects and analyzes resource logs?",
+  o: ["Azure Monitor", "Azure Bastion", "Azure DNS", "Azure Key Vault"],
+  a: 0
+},
+{
+  q: "Which Azure feature allows resources to be grouped using metadata?",
+  o: ["Tags", "Availability Zones", "Subnets", "Regions"],
+  a: 0
+},
+{
+  q: "Which Azure service helps automate workflows between applications?",
+  o: ["Azure Logic Apps", "Azure Virtual Machines", "Azure DNS", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "What is an Azure Region?",
+  o: ["A geographical area containing Azure datacenters", "A user account", "A database", "A pricing plan"],
+  a: 0
+},
+{
+  q: "What is an Availability Zone?",
+  o: ["A physically separate datacenter location within a region", "A billing account", "A resource group", "A virtual machine size"],
+  a: 0
+},
+{
+  q: "Which Azure service provides network security rules for virtual networks?",
+  o: ["Network Security Groups", "Azure Advisor", "Azure Cost Management", "Azure Key Vault"],
+  a: 0
+},
+{
+  q: "Which Azure service provides a managed firewall?",
+  o: ["Azure Firewall", "Azure Files", "Azure Functions", "Azure DNS"],
+  a: 0
+},
+{
+  q: "Which Azure service helps detect suspicious security activity?",
+  o: ["Microsoft Sentinel", "Azure Storage", "Azure DNS", "Azure Advisor"],
+  a: 0
+},
+{
+  q: "Which Azure feature allows automatic adjustment of VM instances based on demand?",
+  o: ["Virtual Machine Scale Sets", "Azure Key Vault", "Azure Policy", "Azure Files"],
+  a: 0
+},
+{
+  q: "Which Azure service provides a managed platform for web applications?",
+  o: ["Azure App Service", "Azure Bastion", "Azure DNS", "Azure Firewall"],
+  a: 0
+},
+{
+  q: "Which Azure tool provides information about service outages?",
+  o: ["Azure Service Health", "Azure Key Vault", "Azure Files", "Azure Functions"],
+  a: 0
+},
+{
+  q: "Which Azure service helps organize and govern subscriptions?",
+  o: ["Management Groups", "Azure CDN", "Azure Blob Storage", "Azure Bastion"],
+  a: 0
+},
+{
+  q: "Which Azure service allows users to create and manage virtual networks?",
+  o: ["Azure Virtual Network", "Azure Advisor", "Azure Monitor", "Azure Cost Management"],
+  a: 0
+},
 ];
 
