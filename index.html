@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-900 Exam Simulator</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f5fb;margin:0;color:#172b4d}
+header{background:#0756a8;color:white;padding:22px;text-align:center}
+main{max-width:750px;margin:25px auto;padding:20px;background:white;border-radius:12px}
+button{background:#0756a8;color:white;border:0;padding:12px 18px;margin:6px;border-radius:7px;cursor:pointer}
+button:hover{background:#003d7a}
+.option{display:block;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:7px;cursor:pointer}
+.option:has(input:checked){background:#dcecff;border-color:#0756a8}
+#feedback{font-weight:bold;margin:15px 0}
+#timer{color:#b42318;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AZ-900 Exam Simulator</h1>
+<p>Microsoft Azure Fundamentals Practice Test</p>
+</header>
+
+<main>
+<div id="home">
+<h2>Welcome!</h2>
+<p>Choose your learning mode:</p>
+<button onclick="start('practice')">📚 Practice Mode</button>
+<button onclick="start('exam')">⏱ Exam Simulation</button>
+</div>
+
+<div id="quiz" hidden>
+<p id="timer"></p>
+<h3 id="number"></h3>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="check" onclick="checkAnswer()">Check Answer</button>
+<button id="next" onclick="nextQuestion()" hidden>Next Question</button>
+<button id="submit" onclick="finish()" hidden>Submit Exam</button>
+</div>
+
+<div id="result" hidden>
+<h2>Exam Result</h2>
+<h3 id="score"></h3>
+<div id="review"></div>
+<button onclick="location.reload()">Back to Home</button>
+</div>
+</main>
+
+<script>
+const questions=[
+{q:"Which cloud model uses resources shared by multiple organizations?",o:["Private cloud","Public cloud","Hybrid cloud","On-premises"],a:1},
+{q:"Which Azure service provides virtual machines?",o:["Azure Functions","Azure Virtual Machines","Azure Blob Storage","Azure DNS"],a:1},
+{q:"Which service is used for object storage?",o:["Azure Blob Storage","Azure SQL Database","Azure Virtual Network","Azure Monitor"],a:0},
+{q:"Which cloud service model gives the customer control over the operating system?",o:["SaaS","PaaS","IaaS","Serverless"],a:2},
+{q:"Which Azure service helps monitor application performance?",o:["Azure Monitor","Azure Policy","Azure DNS","Azure Files"],a:0}
+];
+
+let list=[],index=0,answers=[],mode="",seconds=3600,timerId=null;
+
+function start(selected){
+mode=selected;
+list=[...questions].sort(()=>Math.random()-0.5);
+index=0;
+answers=Array(list.length).fill(null);
+document.getElementById("home").hidden=true;
+document.getElementById("quiz").hidden=false;
+if(mode==="exam"){
+timerId=setInterval(()=>{
+seconds--;
+let m=Math.floor(seconds/60),s=seconds%60;
+document.getElementById("timer").textContent=
+"Time Left: "+m+":"+String(s).padStart(2,"0");
+if(seconds<=0)finish();
+},1000);
+}
+show();
+}
+
+function show(){
+let q=list[index];
+document.getElementById("number").textContent=
+"Question "+(index+1)+" of "+list.length;
+document.getElementById("question").textContent=q.q;
+document.getElementById("options").innerHTML=q.o.map((x,i)=>
+`<label class="option"><input type="radio" name="answer" value="${i}" ${answers[index]===i?"checked":""}> ${x}</label>`
+).join("");
+document.getElementById("feedback").textContent="";
+document.getElementById("check").hidden=mode==="exam";
+document.getElementById("next").hidden=mode==="practice";
+document.getElementById("submit").hidden=mode==="practice";
+if(mode==="practice"){
+document.getElementById("next").hidden=true;
+document.getElementById("check").hidden=false;
+}
+}
+
+function selected(){
+let x=document.querySelector('input[name="answer"]:checked');
+return x?Number(x.value):null;
+}
+
+function checkAnswer(){
+let a=selected();
+if(a===null){alert("Please select an answer.");return;}
+answers[index]=a;
+let correct=list[index].a;
+document.getElementById("feedback").textContent=
+a===correct?"✅ Correct!":"❌ Incorrect. Correct answer: "+list[index].o[correct];
+document.getElementById("check").hidden=true;
+document.getElementById("next").hidden=false;
+}
+
+function nextQuestion(){
+index++;
+if(index>=list.length){finish();return;}
+show();
+}
+
+document.getElementById("options").addEventListener("change",()=>{
+if(mode!=="exam")return;
+answers[index]=selected();
+});
+
+function finish(){
+clearInterval(timerId);
+if(mode==="exam")answers[index]=selected()??answers[index];
+document.getElementById("quiz").hidden=true;
+document.getElementById("result").hidden=false;
+let correct=answers.filter((a,i)=>a===list[i].a).length;
+document.getElementById("score").textContent=
+"Score: "+correct+"/"+list.length+" ("+Math.round(correct/list.length*100)+"%)";
+document.getElementById("review").innerHTML=list.map((q,i)=>
+`<p><b>${i+1}. ${q.q}</b><br>
+Your answer: ${answers[i]===null?"Not answered":q.o[answers[i]]}<br>
+Correct answer: ${q.o[q.a]}</p>`
+).join("");
+}
+</script>
+</body>
+</html>
